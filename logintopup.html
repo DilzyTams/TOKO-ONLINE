@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TopUpKu</title>
+    
+    <!-- Anda bisa memisahkan CSS ini ke file style.css -->
+    <style>
+        /* --- Gaya Umum --- */
+        :root {
+            --primary-color: #4A90E2; /* Biru Terang */
+            --secondary-color: #357ABD; /* Biru Tua */
+            --success-color: #5CB85C; /* Hijau */
+            --danger-color: #D9534F; /* Merah */
+            --light-bg: #F4F7F9;
+            --dark-text: #333;
+            --light-text: #777;
+            --white: #FFFFFF;
+            --border-color: #DDD;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--dark-text);
+        }
+
+        /* --- Container Utama --- */
+        .main-container {
+            display: flex;
+            width: 900px;
+            max-width: 95%;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* --- Sisi Kiri (Branding) --- */
+        .branding-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 40%;
+        }
+
+        .branding-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .branding-section p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .branding-section .logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        /* --- Sisi Kanan (Form) --- */
+        .form-section {
+            padding: 40px 50px;
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            width: 100%;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* --- Gaya Form --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--light-text);
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* --- Pesan Sukses (dari PHP) --- */
+        .alert-success {
+            background-color: #D4EDDA;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #C3E6CB;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .branding-section, .form-section {
+                width: 100%;
+            }
+
+            .branding-section {
+                padding: 30px 20px;
+            }
+            
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Sisi Kiri: Branding -->
+        <div class="branding-section">
+            <div class="logo">🎮</div>
+            <h1>TopUpKu</h1>
+            <p>Solusi Cepat & Aman untuk Top-Up Game Favorit Anda!</p>
+        </div>
+
+        <!-- Sisi Kanan: Form Login & Registrasi -->
+        <div class="form-section">
+            <div class="form-container">
+                <!-- Form Login (Ditampilkan secara default) -->
+                <div id="login-form">
+                    <h2>Masuk ke Akun Anda</h2>
+                    
+                    <!-- Blok PHP untuk menampilkan pesan sukses -->
+                    <?php
+                        // Jika ada parameter 'status=registered' di URL, tampilkan pesan ini
+                        if (isset($_GET['status']) && $_GET['status'] == 'registered') {
+                            echo '<div class="alert-success">Registrasi berhasil! Silakan masuk.</div>';
+                        }
+                    ?>
+
+                    <form action="login.php" method="POST">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" name="username" placeholder="Masukkan username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" placeholder="Masukkan password" required>
+                        </div>
+                        <button type="submit" class="btn">Masuk</button>
+                    </form>
+                    <div class="form-footer">
+                        Belum punya akun? <a href="#" onclick="toggleForm('register-form')">Daftar Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Form Registrasi (Sembunyikan secara default) -->
+                <div id="register-form" style="display: none;">
+                    <h2>Buat Akun Baru</h2>
+                    <form action="register.php" method="POST">
+                        <div class="form-group">
+                            <label for="reg-username">Username</label>
+                            <input type="text" id="reg-username" name="username" placeholder="Buat username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" name="email" placeholder="Masukkan email aktif" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" name="password" placeholder="Minimal 6 karakter" required>
+                        </div>
+                        <button type="submit" class="btn">Daftar</button>
+                    </form>
+                    <div class="form-footer">
+                        Sudah punya akun? <a href="#" onclick="toggleForm('login-form')">Masuk di Sini</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk Toggle Form -->
+    <script>
+        function toggleForm(formId) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (formId === 'register-form') {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+            } else {
+                registerForm.style.display = 'none';
+                loginForm.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>

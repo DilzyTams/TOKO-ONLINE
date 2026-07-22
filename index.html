@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizki Store - Toko Top Up Termurah & Terpercaya</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f23; 
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e; 
+            --text-primary: #eaeaea; 
+            --text-secondary: #a0a0a0; 
+            --accent-color: #00d4ff; 
+            --accent-hover: #000a8cc; 
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        /* --- Header & Navigasi --- */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+  .video-background-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background-color: black;
+}
+
+.video-background-wrapper video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(15, 15, 35, 0.7), rgba(15, 15, 35, 0.7)), url('https://source.unsplash.com/random/1600x900/?gaming,abstract') no-repeat center center/cover;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--bg-primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+      
+        .categories {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background-color: var(--bg-card);
+            padding: 2rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* --- Cara Kerja Section --- */
+        .how-it-works {
+            background-color: var(--bg-secondary);
+            padding: 80px 0;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .step {
+            flex-basis: 250px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-secondary);
+        }
+
+   
+        .featured-products {
+            padding: 80px 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+       
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 40px 0 20px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Rizki Store</a>
+            <nav>
+                <ul>
+                    <li><a href="#categories">Kategori</a></li>
+                    <li><a href="#products">Promo</a></li>
+                    <li><a href="#how-it-works">Cara Kerja</a></li>
+                    <li><a href="https://wa.me/6282278772707">Bantuan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+                  <!-- Video Background Container -->
+<div class="video-background-wrapper">
+    <video autoplay muted loop>
+        <source src="Call of the Night [AMV-Edit] 3k!.mp4"
+        type="video/mp4">
+    </video>
+</div>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+          
+                <h1>Top Up Game & E-Wallet Termurah</h1>
+                <p>Proses cepat, aman, dan terpercaya. Hanya dalam hitungan detik!</p>
+                <a href="#products" class="btn">Top Up Sekarang</a>
+            </div>
+        </section>
+
+        <!-- Kategori Section -->
+        <section id="categories" class="categories">
+            <div class="container">
+                <h2 class="section-title">Pilih Kategori</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="ml.png" width="100px" ></div>
+                        <h3>Mobile Legends</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="ff.png" width="100px" >
+                        </div>
+                        <h3>Free Fire</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="pubgm.png" width="100px" >
+                        </div>
+                        <h3>PUBG Mobile</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="genshin.jpg" width="100px" >
+                        </div>
+                        <h3>Genshin Impact</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="dana.png" width="100px" >
+                        </div>
+                        <h3>Dana</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="gopay.jpg" width="100px" >
+                        </div>
+                        <h3>GoPay</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Kerja Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Cara Mudah Top Up</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Pilih Produk</h3>
+                        <p>Pilih game atau e-wallet dan tentukan nominal yang ingin kamu top up.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Masukkan ID</h3>
+                        <p>Masukkan User ID, Server, dan data lainnya yang diperlukan dengan benar.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Bayar & Selesai!</h3>
+                        <p>Pilih metode pembayaran dan selesaikan transaksi. Top up masuk otomatis!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produk Unggulan Section -->
+        <section id="products" class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Promo Spesial Hari Ini</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="ml.png" alt="Mobile Legends" class="product-image">
+                        <div class="product-info">
+                            <h3>Mobile Legends - 86 Diamond</h3>
+                            <p class="product-price">Rp 20.000</p>
+                            <a href="https://wa.me/6282278772707" class="btn btn-small">Beli Sekarang</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="ff.png" alt="Free Fire" class="product-image">
+                        <div class="product-info">
+                            <h3>Free Fire - 140 Diamond</h3>
+                            <p class="product-price">Rp 20.000</p>
+                            <a href="https://wa.me/6282278772707" class="btn btn-small">Beli Sekarang</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="pubgm.png" alt="PUBG Mobile" class="product-image">
+                        <div class="product-info">
+                            <h3>PUBG Mobile - 60 UC</h3>
+                            <p class="product-price">Rp 15.000</p>
+                            <a href="https://wa.me/6282278772707" class="btn btn-small">Beli Sekarang</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="gopay.jpg" alt="GoPay" class="product-image">
+                        <div class="product-info">
+                            <h3>Saldo GoPay - Rp 50.000</h3>
+                            <p class="product-price">Rp 52.000</p>
+                            <a href="https://wa.me/6282278772707" class="btn btn-small">Beli Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Rizki Store</h3>
+                    <p style="color: var(--text-secondary);">Toko top up online terpercaya di Indonesia. Menyediakan berbagai kebutuhan game dan e-wallet dengan harga Termurah.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Top Up Game</a></li>
+                        <li><a href="#">Isi Saldo E-Wallet</a></li>
+                        <li><a href="#">Voucher Streaming</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="https://wa.me/6282278772707">Cara Pemesanan</a></li>
+                        <li><a href="https://tako.id/Pudilz">Metode Pembayaran</a></li>
+                        <li><a href="https://wa.me/6282278772707">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <ul>
+                        <li><a href="https://www.facebook.com/rizki.fadillah.898562?locale=id_ID">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/rizkifadil.p/">Instagram</a></li>
+                        <li><a href="https://x.com/Vicepudil">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rizki Store. All rights reserved.</p>    
+            </div>
